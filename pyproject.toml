@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photo-to-relief"
+dynamic = ["version"]
+description = "Turn a photograph of a relief into a clean, watertight, tool-reachable STL for 3-axis CNC"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "bulentbucaklar" }]
+requires-python = ">=3.11"
+keywords = ["cnc", "relief", "stl", "heightmap", "depth-estimation", "woodworking", "bas-relief", "router"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+# Runtime dependencies. Every entry must appear in THIRD_PARTY_LICENSES.md.
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "opencv-python-headless>=4.9",
+]
+
+[project.optional-dependencies]
+# Depth estimation for photographs. Not needed for height maps or `--method shading`:
+# these packages are imported only when a depth model is loaded.
+ai = [
+    "torch>=2.4",
+    "transformers>=4.45",
+    "huggingface_hub>=0.25",
+]
+dev = [
+    "pytest>=8",
+    "trimesh>=4",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/bulentbucaklar/photo-to-relief"
+Issues = "https://github.com/bulentbucaklar/photo-to-relief/issues"
+
+[project.scripts]
+photo-to-relief = "photo_to_relief.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "photo_to_relief.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["photo_to_relief*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-ra --strict-markers -m 'not slow'"
+markers = [
+    "slow: large-data tests (seconds to minutes, hundreds of MB)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# UP042: enums stay (str, Enum) on purpose; their .value is what is written to files.
+ignore = ["E501", "UP042"]

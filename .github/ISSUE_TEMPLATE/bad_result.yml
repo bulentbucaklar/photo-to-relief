@@ -1,0 +1,29 @@
+name: Bad result
+description: The relief does not look like the photograph, or the surface is rough, streaky or wrong at the edges
+labels: [result-quality]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command you ran.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What you expected and what you got. Attach comparison.png and report.txt from the output folder.
+    validations:
+      required: true
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photograph
+      description: Attach the photo if you are allowed to share it, or describe it (what it shows, lighting, angle).
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `photo-to-relief --version`

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Depth model weights are downloaded on request, never committed.
+models/
+# Outputs of local runs (the photo command writes <picture>_relief/ next to the picture).
+out/
+demo_out/
+/examples/*_relief/
